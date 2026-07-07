@@ -1,0 +1,1035 @@
+/* General CSS Variables & Reset */
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #010409;
+    --bg-tertiary: #161b22;
+    --border-color: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8d96a0;
+    --text-link: #2f81f7;
+    --accent-blue: #58a6ff;
+    --accent-green: #238636;
+    --accent-green-hover: #2ea44f;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--text-link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Header & Navigation */
+.gh-header {
+    background-color: rgba(1, 4, 9, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.gh-header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gh-logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: "Outfit", sans-serif;
+}
+
+.gh-logo-link:hover {
+    text-decoration: none;
+    color: var(--accent-blue);
+}
+
+.gh-logo-svg {
+    transition: transform 0.2s ease;
+}
+
+.gh-logo-link:hover .gh-logo-svg {
+    transform: scale(1.05);
+}
+
+.gh-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.gh-nav-link {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.gh-nav-link:hover {
+    color: var(--text-link);
+    text-decoration: none;
+}
+
+.gh-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gh-btn-contact-call {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.gh-btn-contact-call:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+/* Buttons */
+.gh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    font-family: var(--font-sans);
+}
+
+.gh-btn-primary {
+    background-color: var(--accent-green);
+    color: #ffffff;
+    border-color: rgba(240, 246, 252, 0.1);
+}
+
+.gh-btn-primary:hover {
+    background-color: var(--accent-green-hover);
+    text-decoration: none;
+}
+
+.gh-btn-outline {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.gh-btn-outline:hover {
+    background-color: #30363d;
+    border-color: #8d96a0;
+    text-decoration: none;
+}
+
+.gh-btn-large {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 6px;
+}
+
+/* Mobile Menu Toggle */
+.gh-mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.gh-mobile-menu-toggle .bar {
+    width: 20px;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.gh-hero {
+    padding: 80px 24px;
+    background-image: radial-gradient(circle at top right, rgba(31, 111, 235, 0.08), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(35, 134, 54, 0.05), transparent 40%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.gh-hero-container {
+    max-width: 1012px;
+    margin: 0 auto;
+}
+
+.gh-hero-content {
+    max-width: 800px;
+}
+
+.gh-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    color: var(--accent-blue);
+    background-color: rgba(56, 139, 253, 0.1);
+    border: 1px solid rgba(56, 139, 253, 0.2);
+    border-radius: 20px;
+    margin-bottom: 16px;
+}
+
+.gh-hero-title {
+    font-family: "Outfit", sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.gh-hero-lead {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.gh-hero-lead strong {
+    color: var(--text-primary);
+}
+
+.gh-hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Repository Section */
+.gh-repo-section {
+    padding: 48px 24px;
+    background-color: var(--bg-primary);
+}
+
+.gh-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Repo Header */
+.gh-repo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.gh-repo-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.25rem;
+}
+
+.gh-owner {
+    color: var(--text-link);
+}
+
+.gh-slash {
+    color: var(--text-secondary);
+}
+
+.gh-repo-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.gh-repo-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+
+/* Repo Actions Buttons */
+.gh-repo-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.gh-action-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.gh-action-btn {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: none;
+    border-right: 1px solid var(--border-color);
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.15s;
+}
+
+.gh-action-btn:last-child {
+    border-right: none;
+}
+
+.gh-action-btn:hover {
+    background-color: #30363d;
+}
+
+.gh-action-btn .count {
+    background-color: rgba(110, 118, 129, 0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    color: var(--text-primary);
+}
+
+/* Tabs */
+.gh-repo-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    gap: 8px;
+}
+
+.gh-tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom-color 0.2s;
+}
+
+.gh-tab-btn:hover {
+    border-bottom-color: rgba(135, 148, 163, 0.4);
+}
+
+.gh-tab-btn.active {
+    font-weight: 600;
+    border-bottom-color: #f78166; /* GitHub style orange accent for active tab */
+}
+
+.gh-tab-btn .badge {
+    background-color: rgba(110, 118, 129, 0.2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+}
+
+/* Repo Body Layout */
+.gh-repo-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 32px;
+}
+
+/* Commit Bar */
+.gh-commit-bar {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gh-commit-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gh-commit-author .avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.author-name {
+    font-weight: 600;
+}
+
+.commit-message {
+    color: var(--text-secondary);
+}
+
+.gh-commit-meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.commit-hash {
+    color: var(--text-link);
+}
+
+/* Files List */
+.gh-files-list {
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 6px 6px;
+    background-color: var(--bg-primary);
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.gh-file-item {
+    display: grid;
+    grid-template-columns: 240px 1fr 120px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    align-items: center;
+}
+
+.gh-file-item:last-child {
+    border-bottom: none;
+}
+
+.gh-file-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.gh-file-item.selected {
+    background-color: rgba(31, 111, 235, 0.1);
+    border-left: 2px solid var(--text-link);
+}
+
+.gh-file-name-col {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.file-icon {
+    font-size: 1.1rem;
+}
+
+.file-name {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.gh-file-item:hover .file-name {
+    color: var(--text-link);
+    text-decoration: underline;
+}
+
+.gh-file-msg-col {
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 16px;
+}
+
+.gh-file-time-col {
+    color: var(--text-secondary);
+    text-align: right;
+    font-size: 0.8rem;
+}
+
+/* Readme Box */
+.gh-readme-box {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-primary);
+}
+
+.gh-readme-header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.gh-readme-content {
+    padding: 40px;
+}
+
+/* Markdown styling inside README */
+.markdown-body h1 {
+    font-family: "Outfit", sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+.markdown-body h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.markdown-body h3 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.markdown-body p {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.markdown-body ul {
+    margin-bottom: 16px;
+    padding-left: 24px;
+}
+
+.markdown-body li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.markdown-body blockquote {
+    padding: 0 16px;
+    color: var(--text-secondary);
+    border-left: 4px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+/* Alerts */
+.alert {
+    padding: 16px;
+    border-left: 4px solid transparent;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    background-color: var(--bg-secondary);
+}
+
+.alert-tip {
+    border-left-color: var(--accent-green);
+    background-color: rgba(35, 134, 54, 0.05);
+}
+
+.alert-important {
+    border-left-color: var(--accent-blue);
+    background-color: rgba(88, 166, 255, 0.05);
+}
+
+/* Sidebar */
+.gh-repo-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.sidebar-block {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+}
+
+.sidebar-block:last-child {
+    border-bottom: none;
+}
+
+.sidebar-block h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.sidebar-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.sidebar-link-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+}
+
+.sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.sidebar-tags .tag {
+    background-color: rgba(56, 139, 253, 0.1);
+    color: var(--accent-blue);
+    font-size: 0.75rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.release-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.release-link:hover {
+    text-decoration: none;
+}
+
+.release-tag {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-green);
+}
+
+.release-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.specs-list {
+    list-style: none;
+}
+
+.specs-list li {
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.specs-list li strong {
+    color: var(--text-primary);
+}
+
+/* Benefits Section */
+.gh-benefits {
+    padding: 80px 24px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-title {
+    font-family: "Outfit", sans-serif;
+    font-size: 2.25rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1012px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-link);
+}
+
+.benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.benefit-card h3 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.benefit-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Workflow Section */
+.gh-workflow {
+    padding: 80px 24px;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.workflow-timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 32px;
+}
+
+.workflow-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--border-color);
+}
+
+.workflow-step {
+    position: relative;
+    margin-bottom: 48px;
+}
+
+.workflow-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-num {
+    position: absolute;
+    left: -32px;
+    top: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transform: translateX(-50%);
+}
+
+.workflow-step:hover .step-num {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.step-content {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 6px;
+}
+
+.step-content h3 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.step-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* FAQ Accordion */
+.gh-faq-section {
+    padding: 80px 24px;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    padding: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    outline: none;
+    user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '▶';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    transition: transform 0.2s;
+}
+
+.faq-item[open] summary::after {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+.faq-answer {
+    padding: 0 20px 20px 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.gh-contact-section {
+    padding: 80px 24px;
+    background-color: var(--bg-primary);
+}
+
+.contact-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 40px;
+}
+
+.contact-box h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--text-link);
+    box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.3);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-success-msg {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: rgba(35, 134, 54, 0.15);
+    border: 1px solid var(--accent-green);
+    border-radius: 6px;
+    color: var(--text-primary);
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Footer */
+.gh-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 40px 24px;
+    margin-top: auto;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inspired {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+    color: var(--text-link);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .gh-repo-body {
+        grid-template-columns: 1fr;
+    }
+    
+    .gh-repo-sidebar {
+        order: -1; /* sidebar moves to the top of body layout on mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    .gh-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+    }
+    
+    .gh-nav.active {
+        display: flex;
+    }
+    
+    .gh-mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .gh-hero-title {
+        font-size: 2.25rem;
+    }
+    
+    .gh-file-item {
+        grid-template-columns: 1fr auto;
+    }
+    
+    .gh-file-msg-col {
+        display: none;
+    }
+    
+    .gh-header-actions .gh-btn-contact-call {
+        display: none;
+    }
+}
